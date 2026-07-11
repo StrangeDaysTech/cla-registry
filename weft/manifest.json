@@ -1,15 +1,27 @@
 {
   "repo": "StrangeDaysTech/weft",
-  "current_version": "v1",
+  "current_version": "v2",
   "versions": [
     {
       "version": "v1",
-      "status": "draft",
+      "status": "superseded",
       "cla_copy": "cla/CLA-v1.md",
       "signatures_path": "signatures/version1/cla.json",
       "sha256": "759053c319f223b25fb53155891d231bbb1302f07c19bfa94f9130f46ebd861a",
       "effective": null,
-      "notes": "Copia congelada del CLA en estado BORRADOR (pendiente de revisión legal). Al aprobarse el texto definitivo, publicar v2 y marcar effective."
+      "notes": "Borrador (nunca vigente). Reemplazado por v2 el 2026-07-11."
+    },
+    {
+      "version": "v2",
+      "status": "effective",
+      "controlling_language": "es",
+      "cla_copy": "cla/CLA-v2.md",
+      "cla_copy_en": "cla/CLA-v2.en.md",
+      "signatures_path": "signatures/version2/cla.json",
+      "sha256": "fa745ceebaaf64ba29182b0c1db63e86fbe75412347df94a16865849fbbc37c7",
+      "sha256_en": "96bd0cdb8ffe5a6bb201ea86a8e4813d720793308ed224964a8a0ed91d97b691",
+      "effective": "2026-07-11",
+      "notes": "Versión vigente bilingüe. La copia en español (cla_copy) es la rectora; el sha256 rige la integridad."
     }
   ]
 }
