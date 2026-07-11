@@ -6,7 +6,9 @@
       "comment_id": 4947399944,
       "created_at": "2026-07-11T16:01:51Z",
       "repoId": 1296766260,
-      "pullRequestNo": 11
+      "pullRequestNo": 11,
+      "cla_version": "v2",
+      "cla_sha256": "fa745ceebaaf64ba29182b0c1db63e86fbe75412347df94a16865849fbbc37c7"
     }
   ]
 }
