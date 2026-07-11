@@ -38,6 +38,12 @@ mediante una firma genérica hacia toda la compañía.
    **idempotente**: nunca sobrescribe un campo ya presente, de modo que cada firma conserva para
    siempre la versión bajo la que se otorgó.
 
+## Adoptar un repo nuevo
+
+Para conectar un repositorio de la organización a este registro, sigue
+[`docs/INSTRUCCIONES.md`](docs/INSTRUCCIONES.md): crear la carpeta del proyecto aquí y añadir el
+workflow `cla.yml` en el repo adoptante (la GitHub App y los secrets ya están provisionados).
+
 ## Verificar una firma
 
 1. Localiza el registro en `<repo>/signatures/versionN/cla.json` (campos `name`, `id`,
