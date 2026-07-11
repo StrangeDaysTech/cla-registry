@@ -1,0 +1,15 @@
+{
+  "repo": "StrangeDaysTech/weft",
+  "current_version": "v1",
+  "versions": [
+    {
+      "version": "v1",
+      "status": "draft",
+      "cla_copy": "cla/CLA-v1.md",
+      "signatures_path": "signatures/version1/cla.json",
+      "sha256": "759053c319f223b25fb53155891d231bbb1302f07c19bfa94f9130f46ebd861a",
+      "effective": null,
+      "notes": "Copia congelada del CLA en estado BORRADOR (pendiente de revisión legal). Al aprobarse el texto definitivo, publicar v2 y marcar effective."
+    }
+  ]
+}

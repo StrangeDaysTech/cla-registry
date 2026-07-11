@@ -1,0 +1,53 @@
+name: Enrich CLA signatures
+
+# Rellena cla_version + cla_sha256 en los registros de firma cada vez que CLA Assistant Lite
+# escribe un cla.json. Idempotente: si no hay campos que rellenar, no commitea, y el push
+# no vuelve a disparar cambios (a lo sumo una segunda corrida sin efecto).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/signatures/**/cla.json"
+
+# Serializa corridas para evitar carreras sobre main.
+concurrency:
+  group: enrich-signatures
+  cancel-in-progress: false
+
+permissions:
+  contents: read # el push real usa el token de la App, no el GITHUB_TOKEN por defecto.
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.CLA_BOT_APP_ID }}
+          private-key: ${{ secrets.CLA_BOT_PRIVATE_KEY }}
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: true
+
+      - name: Enrich
+        run: node scripts/enrich-signatures.mjs
+
+      - name: Commit if changed
+        env:
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          if git diff --quiet -- '**/signatures/**/cla.json'; then
+            echo "sin cambios que commitear."
+            exit 0
+          fi
+          git config user.name  "${APP_SLUG}[bot]"
+          git config user.email "${APP_SLUG}[bot]@users.noreply.github.com"
+          git add -A -- '**/signatures/**/cla.json'
+          git commit -m "chore(cla): enriquecer firmas con cla_version + cla_sha256"
+          git push

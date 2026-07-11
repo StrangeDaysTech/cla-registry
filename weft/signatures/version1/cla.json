@@ -1,0 +1,14 @@
+{
+  "signedContributors": [
+    {
+      "name": "montfort",
+      "id": 195970,
+      "comment_id": 4939428599,
+      "created_at": "2026-07-10T20:49:35Z",
+      "repoId": 1296766260,
+      "pullRequestNo": 1,
+      "cla_version": "v1",
+      "cla_sha256": "759053c319f223b25fb53155891d231bbb1302f07c19bfa94f9130f46ebd861a"
+    }
+  ]
+}
